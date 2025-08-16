@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>原木NB盒子 - Minecraft 外挂模拟器</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('https://www.minecraft.net/content/dam/minecraft/touchup-2020/minecraft-background-creative.jpg');
+            background-size: cover;
+        }
+        
+        .container {
+            background-color: rgba(30, 30, 30, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            width: 400px;
+            padding: 20px;
+            border: 2px solid #5a3921;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #5a3921;
+            padding-bottom: 10px;
+        }
+        
+        .header h1 {
+            color: #ffaa00;
+            margin: 0;
+            font-size: 24px;
+        }
+        
+        .header p {
+            color: #aaa;
+            margin: 5px 0 0;
+            font-size: 12px;
+        }
+        
+        .auth-section {
+            margin-bottom: 20px;
+        }
+        
+        .auth-section input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background-color: #222;
+            color: #fff;
+        }
+        
+        .auth-section button {
+            width: 100%;
+            padding: 10px;
+            background-color: #5a3921;
+            color: #ffaa00;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .auth-section button:hover {
+            background-color: #7a4d2b;
+        }
+        
+        .features {
+            display: none;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: #333;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border-left: 3px solid #5a3921;
+        }
+        
+        .feature-list li:hover {
+            background-color: #444;
+            border-left: 3px solid #ffaa00;
+        }
+        
+        .status {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #aaa;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 10px;
+            color: #666;
+            border-top: 1px solid #333;
+            padding-top: 10px;
+        }
+        
+        .error {
+            color: #ff5555;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>原木NB盒子</h1>
+            <p>Minecraft 最强辅助工具 v1.0.0</p>
+        </div>
+        
+        <div class="auth-section">
+            <input type="text" id="keyInput" placeholder="请输入卡密">
+            <button id="authButton">验证卡密</button>
+            <div id="errorMsg" class="error">卡密错误，请重新输入！</div>
+        </div>
+        
+        <div class="features" id="features">
+            <ul class="feature-list">
+                <li>一键创造模式</li>
+                <li>一键飞行模式</li>
+                <li>杀戮光环</li>
+                <li>一键32K武器</li>
+                <li>玩家互传</li>
+                <li>坐标传送</li>
+                <li>制裁盒子</li>
+                <li>自动钓鱼</li>
+                <li>无限耐久</li>
+                <li>透视矿脉</li>
+            </ul>
+            <div class="status" id="status">状态: 未连接游戏</div>
+        </div>
+        
+        <div class="footer">
+            警告: 本程序仅供学习交流使用，请勿用于非法用途<br>
+            © 2025 原木工作室 - 保留所有权利
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('authButton').addEventListener('click', function() {
+            const keyInput = document.getElementById('keyInput').value;
+            const errorMsg = document.getElementById('errorMsg');
+            
+            if (keyInput === '000000') {
+                document.getElementById('features').style.display = 'block';
+                errorMsg.style.display = 'none';
+                document.getElementById('status').textContent = '状态: 已连接游戏 - 功能已激活';
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        });
+        
+        // 模拟功能点击
+        const features = document.querySelectorAll('.feature-list li');
+        features.forEach(feature => {
+            feature.addEventListener('click', function() {
+                alert('功能 "' + this.textContent + '" 已激活 (模拟)');
+            });
+        });
+    </script>
+</body>
+</html>
